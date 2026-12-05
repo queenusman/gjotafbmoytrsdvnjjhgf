@@ -640,12 +640,24 @@
       flex: 1;
       min-height: 0;
       overflow: hidden;
-      font-size: 1em;
-      line-height: 1.55;
+      font-size: .88em;
+      line-height: 1.54;
       text-align: justify;
     }
+    .scriptorium-book .tx h5.dua-heading {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 600;
+      font-size: 1.02em;
+      line-height: 1.3;
+      letter-spacing: .04em;
+      color: var(--rubric);
+      text-align: left;
+      margin: 0 0 .75em;
+      padding-bottom: .45em;
+      border-bottom: 1px solid rgba(140, 88, 108, .22);
+    }
     .scriptorium-book .tx p {
-      margin: 0 0 .9em;
+      margin: 0 0 .75em;
     }
     .scriptorium-book .ft {
       display: flex;
@@ -922,28 +934,109 @@
     };
 
     /* ========================================================
+       DUAS COLLECTION FOR VOLUME I
+       - Each entry begins on its own page with its title
+       - Longer entries automatically flow onto the next page
+       ======================================================== */
+    var DUAS_FOR_US = [
+      {
+        title: '1. For Allah to make a way for us',
+        running: 'Dua I',
+        body: 'Ya Allah, I really want this to work out for us. You know what is in our hearts, and You know how much we hope to build a life together. Please make a way for us, even where we cannot see one right now. Remove the obstacles standing between us, make the difficult conversations easier and soften the hearts of those who are finding it difficult to accept us. If we are good for each other and this marriage is good for our deen and our lives, please do not let things that You can change become the reason we lose each other. Make a way for us that is beautiful, peaceful and full of barakah. Let us experience the mercy of having something we once thought was impossible finally become possible. Ameen.'
+      },
+      {
+        title: '2. For my parents to accept you',
+        running: 'Dua II',
+        body: 'Ya Allah, I pray that You soften my parents\' hearts towards him. Please help them see him for who he is, beyond his age, his tribe or any differences they might have concerns about. Let them look at his character, his intentions, the kind of person he is and the way he hopes to build a life with me. I do not want to be caught between the people I love, and I do not want him to feel like he has to prove his worth over and over again just to be accepted. Give my parents the understanding to see what I see in him, and if there are fears or reservations in their hearts, please replace them with reassurance. Let them be comfortable with the thought of him becoming part of our family. I pray that one day they will genuinely be happy for us, welcome him with open hearts and make duas for our marriage. Please let me have their blessings without having to hurt them or lose the peace of my family. Make this easy for all of us, Ya Allah. Ameen.'
+      },
+      {
+        title: '3. For his parents to accept me',
+        running: 'Dua III',
+        body: 'Ya Allah, I pray that You soften his parents\' hearts towards me. Please let them see beyond my age and whatever expectations they have about the woman their son should marry. Help them understand that I genuinely want to love him, respect him and build a beautiful home with him. I do not want to become a reason for disagreement between him and his family. I want to be welcomed, accepted and prayed for. Remove whatever fears they have about this marriage and replace them with peace and understanding. Let them see the good in me and give them reasons to feel comfortable with the thought of us being together. Please do not let their hearts remain closed to something that could be good for us. Bless them too, Ya Allah, and let them be happy with the life their son chooses. Ameen.'
+      },
+      {
+        title: '4. For you when things become difficult',
+        running: 'Dua IV',
+        body: 'Ya Allah, please take care of him for me. You know the things he thinks about, the worries he carries and the things he sometimes struggles to express. Please do not let this situation become too heavy for him. Give him strength when he feels discouraged, clarity when he feels confused and peace when everything seems uncertain. Help him handle his parents with wisdom and patience. Give him the courage to communicate what he wants without disrespecting the people he loves. Please protect him from feeling like he has to carry everything alone. Let him know that difficult circumstances do not mean that You have abandoned him. Bless his heart with reassurance and remind him that You can make a way out of situations that seem impossible to us. Ameen.'
+      },
+      {
+        title: '5. For us to become better people for each other',
+        running: 'Dua V',
+        body: 'Ya Allah, I pray that You make me a good woman for him and make him a good man for me. Please help us grow into people who know how to love each other properly. Remove our weaknesses, our impatience, our pride and anything that could make us hurt one another. Teach us to communicate, to listen, to forgive and to understand each other even when things are difficult. Let me be someone who brings him peace, and let him be someone who brings me peace too. I do not just want us to end up married; I want us to have a marriage that is genuinely beautiful. One where we are friends, where we can laugh together, where we feel safe with each other and where we continue choosing each other through different seasons of life. Most importantly, let us always help each other become better Muslims. Ameen.'
+      },
+      {
+        title: '6. For your dream of becoming a neurosurgeon',
+        running: 'Dua VI',
+        body: 'Ya Allah, You know how much he hopes to become a neurosurgeon. You know the years of studying, the sacrifices, the discipline and everything that achieving this dream will require of him. Please make the journey easier for him. Bless his mind with understanding, his memory with retention, his hands with precision and his heart with patience. When his studies become difficult, help him understand what he struggles with. When he feels exhausted, give him the strength to continue. When he faces setbacks, do not let him lose confidence in himself. Grant him excellent opportunities, the right teachers, supportive mentors and people who will help him grow. Please let his hard work produce beautiful results. If this is good for him, allow him to become an excellent neurosurgeon, someone whose knowledge and skills will save lives, relieve suffering and make a difference in the lives of families. Let him never lose the humility and compassion that should come with such a responsibility. Bless his career with halal provision, fulfilment and barakah. And Ya Allah, let him live long enough and have the health and strength to enjoy the things he has worked so hard to achieve. I pray that one day I will look at him and feel so happy that he got to live the dream he once told me about. Ameen.'
+      },
+      {
+        title: '7. For the quiet life I dream of',
+        running: 'Dua VII',
+        body: 'Ya Allah, You know the kind of life I dream of. I pray for a quiet, peaceful and comfortable life. A home where I can wake up without constantly worrying about what the day will bring. A home filled with love, laughter, warmth and the freedom to simply be myself. I want a life where I have time for my prayers, my family, my interests, my writing and the little things that make me happy. I want financial stability without having to spend my entire life chasing money. I want to be able to take care of the people I love, travel sometimes, enjoy beautiful things, have meaningful experiences and still have enough time to appreciate the life I am living. Ya Allah, bless me with halal wealth, ease, good health and the ability to live without constantly feeling like I am struggling to catch up with life. Keep me away from unnecessary drama, hardship, envy and anything that steals my peace. Let my home be a place of comfort, not another place I need to escape from. Give me a life that is rich in love, contentment, freedom and barakah. And please, let me never become so occupied with wanting more that I forget to appreciate what You have already given me. Ameen.'
+      },
+      {
+        title: '8. For both our dreams to fit beautifully into one life',
+        running: 'Dua VIII',
+        body: 'Ya Allah, I pray that we both get to become the people we hope to be without having to give up the things that make us happy. Bless his ambition and bless my own dreams too. Let him have a fulfilling career, and let me have the freedom, creativity and peaceful life I have always wanted. Help us build a life where neither of us feels held back by the other\'s aspirations. Let us celebrate each other\'s achievements without competition or resentment. Give us the financial means to enjoy life, the wisdom to manage what You give us and the time to actually experience the blessings we work so hard for. Let us be supportive of each other through demanding seasons, especially when our individual journeys become difficult. May we never become so busy building a future that we forget to enjoy the present. Let us be each other\'s biggest supporters, safest place and constant source of encouragement. Ameen.'
+      },
+      {
+        title: '9. For the things we cannot control',
+        running: 'Dua IX',
+        body: 'Ya Allah, there are so many things about this situation that are beyond our control. We cannot force anyone to understand us, we cannot change people\'s opinions overnight and we cannot decide how everything will eventually turn out. But You can. You can change hearts, create opportunities, bring people together and make difficult things easy. So I am asking You to please handle the things we cannot handle ourselves. Go ahead of us in the conversations we are yet to have. Prepare the hearts of the people we need to speak to. Create openings where there seem to be none. Let the right things happen at the right time, and please do not let our limited understanding make us lose hope in Your unlimited ability. Ameen.'
+      },
+      {
+        title: '10. For patience while we wait',
+        running: 'Dua X',
+        body: 'Ya Allah, please give us patience with this situation. Sometimes I wish things could happen sooner and that everything could just fall into place without so much difficulty. But I know that I cannot see what You see, and I do not know everything You are arranging for us. Please do not let the waiting make us lose hope or become tired of each other. Help us remain understanding, patient and kind throughout this process. If there are things we need to learn, let us learn them. If there are things we need to improve, help us improve them. And if the time is not yet right, prepare us for it. Please let the waiting be worth it, Ya Allah, and do not let us become so consumed by what we want that we forget to trust You. Ameen.'
+      },
+      {
+        title: '11. For the home I hope we will have together',
+        running: 'Dua XI',
+        body: 'Ya Allah, if You bless us with marriage, please give us a beautiful home. Not necessarily a perfect life, but a home where we are both happy to return to at the end of the day. Let there be laughter, kindness, understanding and so much love between us. Let us never become careless with each other\'s feelings. Help us remain thoughtful even after many years together. Bless our finances, our health, our plans and everything we hope to accomplish. Protect our home from envy, unnecessary interference, resentment and anything that could destroy our happiness. If You bless us with children, make them righteous and make us good parents to them. Let us grow old together with so much gratitude for the life You allowed us to build. Ameen.'
+      },
+      {
+        title: '12. For our families to eventually be happy about our marriage',
+        running: 'Dua XII',
+        body: 'Ya Allah, I pray that our parents will one day look at us together and feel at peace. Let there be no lingering resentment, disappointment or sadness in their hearts. Let them see that we have made a thoughtful decision and that we genuinely want to build something good together. Give us the wisdom to honour them, care for them and maintain beautiful relationships with both families. Let our future home be somewhere they are always welcome. May they have many happy memories with us, and may we have the privilege of taking care of them as they grow older. Please let our marriage be something our families eventually celebrate with sincere happiness. Let the story of how difficult things once seemed become a reminder of Your mercy and the beautiful ways You can change hearts. Ameen.'
+      },
+      {
+        title: '13. For your happiness, success and protection',
+        running: 'Dua XIII',
+        body: 'Ya Allah, even beyond everything I am praying for concerning us, I want good things for him. Please bless his life in ways he cannot even imagine. Grant him good health, halal provision, success, beneficial knowledge and peace of mind. Protect him from things that could harm him, from disappointments that could break his spirit and from people who do not have good intentions towards him. When he is worried, give him reassurance. When he is tired, give him strength. When he feels like he is falling behind, remind him that his journey is his own. Bless the things he works hard for and grant him the things he makes dua for privately. Please forgive his shortcomings, guide him in everything he does and make him successful in this life and the akhirah. I want to see him happy, Ya Allah. I want to see him become everything he hopes to become. Ameen.'
+      },
+      {
+        title: '14. For whatever Allah has written for us',
+        running: 'Dua XIV',
+        body: 'Ya Allah, You know how much I hope that we get to share a life together. You know the future I sometimes imagine, the little things I look forward to and the things I silently wish would happen for us. I cannot see the future, but You already know it. So please, if this is the person I am meant to spend my life with, protect what we have and guide us towards marriage. Do not let temporary difficulties become permanent separations. Let the things we are worried about today become things we look back on with gratitude tomorrow. Let us eventually understand why things happened the way they did, and let us be grateful that we trusted You through it all. But above everything, Ya Allah, I want what is genuinely good for both of us. Please do not give us something that looks beautiful now but will hurt us later. Give us what is good for our deen, our hearts, our lives and our akhirah. And if we are written for each other, please let us find our way to one another in the most beautiful halal way. Ameen.'
+      },
+      {
+        title: 'My final dua for us ❤️',
+        running: 'Final Dua',
+        body: 'May Allah give us a day when we no longer have to make duas about whether we will end up together, because we are already living the life we once prayed for. May He make our parents happy for us, bless our union and give us many years of loving each other. I pray that we never look back and regret the way we handled this period of our lives. May Allah write something beautiful for us, make the halal easy for us and grant us a future that is even more beautiful than the one we imagine. Ameen ya Rabbal Alameen.'
+      }
+    ];
+
+    /* ========================================================
        QUEEN & KING LIBRARY VOLUMES
-       - Volume I: "My Duas for Us" (Dua open-palms emblem)
-       - Volumes II, III, and IV: UNDECIDED (Heart emblems)
        ======================================================== */
     var BOOKS = [
       {
         id: 'my-duas-for-us',
-        short: 'MY DUAS FOR US',
+        short: 'MY DUAS FOR US ❤️',
         cover: 'MY DUAS<br>FOR US',
         spineTitle: 'MY DUAS<br>FOR US',
         fs: 1.05,
         tsz: 1.15,
         author: 'WRITTEN BY THE LOVE OF YOUR LIFE',
-        who: 'A Treasury of Prayers & Reflections',
-        subtitle: 'Inscribed for Two Hearts',
+        who: 'Written by the love of your life',
+        subtitle: 'My duas for us ❤️',
         plate: 'Volume I · Duas',
         cv: '#5A3846',
         cv2: '#7A4E60',
         spine: '#633F4E',
         emb: 'dua',
         hue: 315,
-        pagesCount: 16
+        sections: DUAS_FOR_US
       },
       {
         id: 'undecided-2',
@@ -1170,7 +1263,7 @@
     }
 
     /* ========================================================
-       3D BOOK READER ENGINE
+       3D BOOK READER ENGINE & DYNAMIC DUA PAGINATION
        ======================================================== */
     var archiveReaderView = $('#archiveReaderView'), stage = $('#scriptoriumStage'), bookEl = $('#scriptoriumBook'), hintEl = $('#scriptoriumHint');
     var cur = null, sides = [], leaves = [], s = 0, layout = 'spread', pw = 300, lastBtn = null, hintTimer = null;
@@ -1195,6 +1288,105 @@
       return { W: Math.max(280, W), H: Math.max(420, H) };
     }
 
+    function getBookMetrics(isSingle) {
+      var dims = getStageDimensions();
+      if (isSingle) {
+        return {
+          pw: dims.W,
+          bookW: dims.W,
+          bookH: dims.H,
+          fontSize: Math.max(16, Math.min(19.5, dims.W * 0.044))
+        };
+      } else {
+        var ratio = 7 / 5;
+        var p = Math.max(210, Math.floor(Math.min((dims.W - 44) / 2, (dims.H - 44) / ratio)));
+        return {
+          pw: p,
+          bookW: 2 * p,
+          bookH: Math.round(p * ratio),
+          fontSize: p * 0.044
+        };
+      }
+    }
+
+    /* Measures exact text-box height and splits each Dua onto a fresh page,
+       flowing onto subsequent pages only if it exceeds a single page. */
+    function paginateSections(sections, isSingle) {
+      var m = getBookMetrics(isSingle);
+      var probe = document.createElement('div');
+      probe.className = 'scriptorium-book' + (isSingle ? ' sg' : '');
+      probe.style.cssText = 'position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;width:' + m.bookW + 'px;height:' + m.bookH + 'px;font-size:' + m.fontSize.toFixed(2) + 'px;';
+      probe.innerHTML =
+        '<div class="leaf" style="width:' + (isSingle ? '100%' : '50%') + ';height:100%">' +
+        '<div class="face paper front"><div class="pg">' +
+        '<div class="rh"><span>MEASURE</span></div>' +
+        '<div class="tx"></div>' +
+        '<div class="ft"><span>1</span></div>' +
+        '</div></div></div>';
+      document.body.appendChild(probe);
+
+      var tx = probe.querySelector('.tx');
+      var maxH = tx.clientHeight - 4;
+      var result = [];
+
+      sections.forEach(function (sec) {
+        var sentences = sec.body.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [sec.body];
+        var chunks = [];
+        var current = '';
+
+        function renderTest(titleStr, bodyStr) {
+          var h = '';
+          if (titleStr) h += '<h5 class="dua-heading">' + esc(titleStr) + '</h5>';
+          if (bodyStr) h += '<p>' + esc(bodyStr.trim()) + '</p>';
+          tx.innerHTML = h;
+          return tx.scrollHeight <= maxH;
+        }
+
+        for (var i = 0; i < sentences.length; i++) {
+          var sent = sentences[i].trim();
+          if (!sent) continue;
+          var candidate = current ? (current + ' ' + sent) : sent;
+          var titleForPage = chunks.length === 0 ? sec.title : '';
+
+          if (renderTest(titleForPage, candidate)) {
+            current = candidate;
+          } else {
+            if (current) {
+              chunks.push(current);
+              current = sent;
+            } else {
+              /* Fallback word-by-word split if a single sentence is longer than one page */
+              var words = sent.split(/\s+/);
+              var wBuf = '';
+              for (var w = 0; w < words.length; w++) {
+                var wCand = wBuf ? (wBuf + ' ' + words[w]) : words[w];
+                if (renderTest(chunks.length === 0 ? sec.title : '', wCand)) {
+                  wBuf = wCand;
+                } else {
+                  if (wBuf) chunks.push(wBuf);
+                  wBuf = words[w];
+                }
+              }
+              current = wBuf;
+            }
+          }
+        }
+        if (current) chunks.push(current);
+        if (chunks.length === 0) chunks.push('');
+
+        chunks.forEach(function (chunkText, idx) {
+          result.push({
+            title: idx === 0 ? sec.title : '',
+            running: idx === 0 ? sec.running : (sec.running + ' (cont.)'),
+            text: chunkText
+          });
+        });
+      });
+
+      document.body.removeChild(probe);
+      return result;
+    }
+
     function makeSides(b, isOneSheet) {
       var a = [
         { kind: 'cover' },
@@ -1203,16 +1395,30 @@
         { kind: 'verso' }
       ];
 
-      var customPages = Array.isArray(b.pages) && b.pages.length > 0 ? b.pages : null;
-      var totalPages = customPages ? customPages.length : (b.pagesCount || 16);
+      if (Array.isArray(b.sections) && b.sections.length > 0) {
+        var paged = paginateSections(b.sections, isOneSheet);
+        for (var p = 0; p < paged.length; p++) {
+          a.push({
+            kind: 'blank',
+            r: paged[p].running,
+            pgNum: p + 1,
+            heading: paged[p].title,
+            text: paged[p].text
+          });
+        }
+      } else {
+        var customPages = Array.isArray(b.pages) && b.pages.length > 0 ? b.pages : null;
+        var totalPages = customPages ? customPages.length : (b.pagesCount || 16);
 
-      for (var p = 1; p <= totalPages; p++) {
-        a.push({
-          kind: 'blank',
-          r: b.short === 'UNDECIDED' ? 'UNDECIDED' : 'Folio ' + p,
-          pgNum: p,
-          text: customPages ? customPages[p - 1] : ''
-        });
+        for (var q = 1; q <= totalPages; q++) {
+          a.push({
+            kind: 'blank',
+            r: b.short === 'UNDECIDED' ? 'UNDECIDED' : 'Folio ' + q,
+            pgNum: q,
+            heading: '',
+            text: customPages ? customPages[q - 1] : ''
+          });
+        }
       }
 
       if (!isOneSheet && a.length % 2) {
@@ -1223,12 +1429,17 @@
       return a;
     }
 
-    function formatBodyText(rawText) {
-      if (!rawText) return '';
-      return rawText
+    function formatBodyText(rawText, headingText) {
+      var html = '';
+      if (headingText) {
+        html += '<h5 class="dua-heading">' + esc(headingText) + '</h5>';
+      }
+      if (!rawText) return html;
+      html += rawText
         .split(/\n\s*\n/)
         .map(function (para) { return '<p>' + esc(para.trim()).replace(/\n/g, '<br>') + '</p>'; })
         .join('');
+      return html;
     }
 
     function makeFace(side, i, b, one) {
@@ -1272,7 +1483,7 @@
           ? '<span>' + esc(b.short) + '</span><span>' + esc(side.r) + '</span>'
           : '<span>' + (isBack ? esc(b.short) : esc(side.r)) + '</span>';
         var numStr = side.pgNum ? String(side.pgNum) : String(i);
-        html = '<div class="pg"><div class="rh">' + head + '</div><div class="tx" lang="en">' + formatBodyText(side.text) + '</div><div class="ft"><span>' + esc(numStr) + '</span></div></div>';
+        html = '<div class="pg"><div class="rh">' + head + '</div><div class="tx" lang="en">' + formatBodyText(side.text, side.heading) + '</div><div class="ft"><span>' + esc(numStr) + '</span></div></div>';
       }
 
       d.innerHTML = html;
@@ -1354,18 +1565,12 @@
     }
 
     function sizeBook() {
-      var dims = getStageDimensions();
-      if (single()) {
-        pw = dims.W;
-        bookEl.style.width = dims.W + 'px';
-        bookEl.style.height = dims.H + 'px';
-        bookEl.style.fontSize = Math.max(16, Math.min(19.5, dims.W * 0.044)).toFixed(2) + 'px';
-      } else {
-        var ratio = 7 / 5;
-        pw = Math.max(210, Math.floor(Math.min((dims.W - 44) / 2, (dims.H - 44) / ratio)));
-        bookEl.style.width = (2 * pw) + 'px';
-        bookEl.style.height = Math.round(pw * ratio) + 'px';
-        bookEl.style.fontSize = (pw * .044).toFixed(2) + 'px';
+      var m = getBookMetrics(single());
+      pw = m.pw;
+      bookEl.style.width = m.bookW + 'px';
+      bookEl.style.height = m.bookH + 'px';
+      bookEl.style.fontSize = m.fontSize.toFixed(2) + 'px';
+      if (!single()) {
         position();
         thickness();
       }
@@ -1612,25 +1817,22 @@
       if (lastBtn) setTimeout(function () { lastBtn.focus({ preventScroll: true }); }, 60);
     }
 
-    function relayout() {
-      if (!cur) return false;
-      var nextSingle = wantSingle();
-      if (single() === nextSingle) return false;
+    function rebuildAtProgress() {
+      if (!cur) return;
       var prevTotal = Math.max(1, sides.length - 1);
       var ratio = s / prevTotal;
-      layout = nextSingle ? 'single' : 'spread';
+      layout = wantSingle() ? 'single' : 'spread';
       build(cur);
       sizeBook();
       var newLast = sides.length - 1;
       if (s === 0) s = 0;
-      else if (nextSingle) s = Math.max(1, Math.min(newLast, Math.round(ratio * newLast)));
+      else if (single()) s = Math.max(1, Math.min(newLast, Math.round(ratio * newLast)));
       else {
         var mapped = Math.max(2, Math.min(newLast - 1, Math.round(ratio * newLast)));
         s = mapped % 2 === 1 ? mapped + 1 : mapped;
         if (s > newLast) s = newLast;
       }
       applyState();
-      return true;
     }
 
     var down = null;
@@ -1689,10 +1891,13 @@
     addEventListener('resize', function () {
       clearTimeout(rt);
       rt = setTimeout(function () {
-        if (document.body.dataset.archiveMode === 'reader') {
-          if (!relayout() && cur) {
-            sizeBook();
-            applyState();
+        if (document.body.dataset.archiveMode === 'reader' && cur) {
+          if (Array.isArray(cur.sections) && cur.sections.length > 0) {
+            rebuildAtProgress();
+          } else {
+            var nextSingle = wantSingle();
+            if (single() !== nextSingle) rebuildAtProgress();
+            else { sizeBook(); applyState(); }
           }
         } else if (window.innerWidth !== lastW) {
           lastW = window.innerWidth;
