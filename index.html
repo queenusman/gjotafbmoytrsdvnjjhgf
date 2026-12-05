@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>The Scriptorium — Bound Archive</title>
+  <title>Queen &amp; King Library — Bound Archive</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
 
   <style>
     /* ========================================================
-       THEME TOKENS (DARK DEFAULT + OPTIONAL IVORY)
+       THEME TOKENS (DARK DEFAULT)
        ======================================================== */
     :root, .theme-dark {
       --color-bg: #3E3D43;
@@ -68,7 +68,7 @@
     }
 
     /* ========================================================
-       SCRIPTORIUM ARCHIVE BOOKCASE & PAGE FLIP STYLES
+       LIBRARY BOOKCASE & PAGE FLIP STYLES
        ======================================================== */
     .scriptorium-shell {
       position: relative;
@@ -236,7 +236,9 @@
       writing-mode: vertical-rl;
       font-family: 'Cinzel', Georgia, serif;
       font-weight: 500;
-      letter-spacing: .14em;
+      letter-spacing: .12em;
+      line-height: 1.25;
+      text-align: center;
       white-space: nowrap;
       color: var(--gilt);
       text-shadow: 0 1px 2px rgba(0, 0, 0, .65);
@@ -512,7 +514,7 @@
       font-weight: 500;
       margin: 0;
       letter-spacing: .12em;
-      line-height: 1.15;
+      line-height: 1.18;
       max-width: 100%;
     }
     .scriptorium-book .cv-a {
@@ -520,7 +522,7 @@
       font-weight: 500;
       margin: 0;
       letter-spacing: .24em;
-      font-size: .68em;
+      font-size: .64em;
       text-transform: uppercase;
     }
     .scriptorium-book .emb {
@@ -636,8 +638,11 @@
       min-height: 0;
       overflow: hidden;
       font-size: 1em;
-      line-height: 1.5;
+      line-height: 1.55;
       text-align: justify;
+    }
+    .scriptorium-book .tx p {
+      margin: 0 0 .9em;
     }
     .scriptorium-book .ft {
       display: flex;
@@ -662,8 +667,8 @@
     }
     .scriptorium-book .tp-title {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 1.78em;
-      line-height: 1.15;
+      font-size: 1.65em;
+      line-height: 1.18;
       letter-spacing: .08em;
       margin: 0;
       color: var(--ink);
@@ -713,8 +718,8 @@
     }
     .scriptorium-book .stamp {
       margin-top: .4em;
-      width: 7.4em;
-      height: 7.4em;
+      width: 8em;
+      height: 8em;
       border-radius: 50%;
       border: 1.5px solid var(--rubric);
       display: grid;
@@ -723,8 +728,8 @@
       color: var(--rubric);
       font-family: 'Inter', sans-serif;
       font-weight: 600;
-      font-size: .56em;
-      letter-spacing: .2em;
+      font-size: .54em;
+      letter-spacing: .18em;
       text-align: center;
       line-height: 1.55;
       box-shadow: 0 0 0 3px rgba(154, 102, 122, .12);
@@ -844,8 +849,8 @@
       <div class="scriptorium-subview shelf-subview" id="shelfView">
         <div class="scriptorium-mast">
           <div>
-            <p class="scriptorium-eyebrow">The Scriptorium · Norwyn</p>
-            <h3>The Norwyn Archives</h3>
+            <p class="scriptorium-eyebrow">Royal Bound Collection</p>
+            <h3>Queen &amp; King Library</h3>
           </div>
           <button type="button" class="scriptorium-btn tog" id="bSoundShelf" aria-pressed="true" aria-label="Page sounds">Page sounds</button>
         </div>
@@ -907,36 +912,46 @@
     };
 
     /* ========================================================
-       4 BOUND VOLUMES (EMPTY PAGES — ADJUST pagesCount AS NEEDED)
+       QUEEN & KING LIBRARY VOLUMES
+       - Volume I is dedicated to "My Duas for Us"
+       - Volumes II, III, and IV are reserved placeholders for future edits
+       - To add content to any book later, add a `pages: ['Page 1 text...', 'Page 2 text...']` property
        ======================================================== */
     var BOOKS = [
       {
-        id: 'volume-1',
-        short: 'VOLUME I',
-        cover: 'VOLUME I',
-        spineTitle: 'VOLUME<br>ONE',
-        fs: 1.24,
-        tsz: 1.28,
-        author: 'THE SCRIPTORIUM',
-        who: 'Empty Bound Folio',
-        plate: 'Folio · I',
+        id: 'my-duas-for-us',
+        short: 'MY DUAS FOR US',
+        cover: 'MY DUAS<br>FOR US',
+        spineTitle: 'MY DUAS<br>FOR US',
+        fs: 1.05,
+        tsz: 1.15,
+        author: 'QUEEN & KING LIBRARY',
+        who: 'A Treasury of Prayers & Reflections',
+        subtitle: 'Inscribed for Two Hearts',
+        plate: 'Volume I · Duas',
         cv: '#5A3846',
         cv2: '#7A4E60',
         spine: '#633F4E',
         emb: 'crown',
         hue: 315,
         pagesCount: 16
+        // Future edit example:
+        // pages: [
+        //   'First dua text goes here...',
+        //   'Second dua text goes here...'
+        // ]
       },
       {
-        id: 'volume-2',
-        short: 'VOLUME II',
-        cover: 'VOLUME II',
-        spineTitle: 'VOLUME<br>TWO',
-        fs: 1.24,
-        tsz: 1.28,
-        author: 'THE SCRIPTORIUM',
-        who: 'Empty Bound Folio',
-        plate: 'Folio · II',
+        id: 'undecided-2',
+        short: 'UNDECIDED II',
+        cover: 'UNDECIDED<br>TOME II',
+        spineTitle: 'TOME II<br>RESERVED',
+        fs: 1.05,
+        tsz: 1.12,
+        author: 'QUEEN & KING LIBRARY',
+        who: 'Reserved for Future Volume',
+        subtitle: 'Uninscribed Vellum Leaves',
+        plate: 'Volume II · Reserved',
         cv: '#3A4548',
         cv2: '#4F5E62',
         spine: '#424E52',
@@ -945,15 +960,16 @@
         pagesCount: 16
       },
       {
-        id: 'volume-3',
-        short: 'VOLUME III',
-        cover: 'VOLUME III',
-        spineTitle: 'VOLUME<br>THREE',
-        fs: 1.24,
-        tsz: 1.28,
-        author: 'THE SCRIPTORIUM',
-        who: 'Empty Bound Folio',
-        plate: 'Folio · III',
+        id: 'undecided-3',
+        short: 'UNDECIDED III',
+        cover: 'UNDECIDED<br>TOME III',
+        spineTitle: 'TOME III<br>RESERVED',
+        fs: 1.05,
+        tsz: 1.12,
+        author: 'QUEEN & KING LIBRARY',
+        who: 'Reserved for Future Volume',
+        subtitle: 'Uninscribed Vellum Leaves',
+        plate: 'Volume III · Reserved',
         cv: '#3B3D4E',
         cv2: '#51546B',
         spine: '#444659',
@@ -962,15 +978,16 @@
         pagesCount: 16
       },
       {
-        id: 'volume-4',
-        short: 'VOLUME IV',
-        cover: 'VOLUME IV',
-        spineTitle: 'VOLUME<br>FOUR',
-        fs: 1.24,
-        tsz: 1.28,
-        author: 'THE SCRIPTORIUM',
-        who: 'Empty Bound Folio',
-        plate: 'Folio · IV',
+        id: 'undecided-4',
+        short: 'UNDECIDED IV',
+        cover: 'UNDECIDED<br>TOME IV',
+        spineTitle: 'TOME IV<br>RESERVED',
+        fs: 1.05,
+        tsz: 1.12,
+        author: 'QUEEN & KING LIBRARY',
+        who: 'Reserved for Future Volume',
+        subtitle: 'Uninscribed Vellum Leaves',
+        plate: 'Volume IV · Reserved',
         cv: '#524642',
         cv2: '#6E5E59',
         spine: '#5D504C',
@@ -992,6 +1009,11 @@
 
     function esc(s) {
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    }
+
+    /* Allows controlled <br> breaks on covers/spines while escaping everything else */
+    function escTitle(s) {
+      return esc(s).replace(/&lt;br\s*\/?>/gi, '<br>');
     }
 
     /* ========================================================
@@ -1108,7 +1130,7 @@
       btn.style.setProperty('--w', 9);
       btn.style.setProperty('--h', 23);
       btn.style.setProperty('--c', b.spine);
-      btn.innerHTML = band(6) + band(10) + band(88) + band(92) + '<span class="st" style="font-size:calc(var(--u) * ' + b.fs + ')">' + b.spineTitle + '</span>';
+      btn.innerHTML = band(6) + band(10) + band(88) + band(92) + '<span class="st" style="font-size:calc(var(--u) * ' + b.fs + ')">' + escTitle(b.spineTitle) + '</span>';
       var plate = document.createElement('div');
       plate.className = 'scriptorium-plate';
       plate.textContent = b.plate;
@@ -1145,7 +1167,7 @@
     }
 
     /* ========================================================
-       3D BOOK READER ENGINE (EMPTY VELLUM PAGES)
+       3D BOOK READER ENGINE
        ======================================================== */
     var archiveReaderView = $('#archiveReaderView'), stage = $('#scriptoriumStage'), bookEl = $('#scriptoriumBook'), hintEl = $('#scriptoriumHint');
     var cur = null, sides = [], leaves = [], s = 0, layout = 'spread', pw = 300, lastBtn = null, hintTimer = null;
@@ -1170,7 +1192,7 @@
       return { W: Math.max(280, W), H: Math.max(420, H) };
     }
 
-    /* Generates empty numbered vellum pages based on b.pagesCount */
+    /* Generates vellum pages from b.pages (if defined) or empty numbered folios */
     function makeSides(b, isOneSheet) {
       var a = [
         { kind: 'cover' },
@@ -1179,12 +1201,15 @@
         { kind: 'verso' }
       ];
 
-      var totalEmptyPages = b.pagesCount || 16;
-      for (var p = 1; p <= totalEmptyPages; p++) {
+      var customPages = Array.isArray(b.pages) && b.pages.length > 0 ? b.pages : null;
+      var totalPages = customPages ? customPages.length : (b.pagesCount || 16);
+
+      for (var p = 1; p <= totalPages; p++) {
         a.push({
           kind: 'blank',
           r: 'Folio ' + p,
-          pgNum: p
+          pgNum: p,
+          text: customPages ? customPages[p - 1] : ''
         });
       }
 
@@ -1194,6 +1219,14 @@
       a.push({ kind: 'endR' });
       a.push({ kind: 'back' });
       return a;
+    }
+
+    function formatBodyText(rawText) {
+      if (!rawText) return '';
+      return rawText
+        .split(/\n\s*\n/)
+        .map(function (para) { return '<p>' + esc(para.trim()).replace(/\n/g, '<br>') + '</p>'; })
+        .join('');
     }
 
     function makeFace(side, i, b, one) {
@@ -1209,7 +1242,7 @@
       if (k === 'cover') {
         html = '<div class="cv"><div class="cv-fr"><div class="cv-fr2">' +
           '<div class="orn"></div>' +
-          '<h4 class="foil cv-t" style="font-size:calc(' + b.tsz + 'em * var(--k, 1))">' + esc(b.cover) + '</h4>' +
+          '<h4 class="foil cv-t" style="font-size:calc(' + b.tsz + 'em * var(--k, 1))">' + escTitle(b.cover) + '</h4>' +
           '<div class="emb">' + EMB[b.emb]() + '</div>' +
           '<div class="orn"></div>' +
           '<p class="foil cv-a">' + esc(b.author) + '</p>' +
@@ -1224,11 +1257,11 @@
           '<div class="tp-emb">' + EMB[b.emb]() + '</div>' +
           '<p class="tp-by">' + esc(b.who) + '</p>' +
           '<div class="rule"></div>' +
-          '<p class="tp-meta">Uninscribed Vellum Leaves</p>' +
+          '<p class="tp-meta">' + esc(b.subtitle || 'Uninscribed Vellum Leaves') + '</p>' +
           '</div></div>';
       } else if (k === 'verso') {
         html = '<div class="pg"><div class="center-pg">' +
-          '<div class="stamp">EX LIBRIS<br>NORWYN<br>ARCHIVE</div>' +
+          '<div class="stamp">EX LIBRIS<br>QUEEN &amp; KING<br>LIBRARY</div>' +
           '</div></div>';
       } else if (k === 'finis') {
         html = '<div class="pg"><div class="center-pg"><div class="rule"></div><p class="finis">Finis</p><div class="rule"></div></div></div>';
@@ -1237,7 +1270,7 @@
           ? '<span>' + esc(b.short) + '</span><span>' + esc(side.r) + '</span>'
           : '<span>' + (isBack ? esc(b.short) : esc(side.r)) + '</span>';
         var numStr = side.pgNum ? String(side.pgNum) : String(i);
-        html = '<div class="pg"><div class="rh">' + head + '</div><div class="tx" lang="en"></div><div class="ft"><span>' + esc(numStr) + '</span></div></div>';
+        html = '<div class="pg"><div class="rh">' + head + '</div><div class="tx" lang="en">' + formatBodyText(side.text) + '</div><div class="ft"><span>' + esc(numStr) + '</span></div></div>';
       }
 
       d.innerHTML = html;
