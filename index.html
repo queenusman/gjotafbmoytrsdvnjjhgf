@@ -627,25 +627,25 @@
       z-index: 1;
       display: flex;
       flex-direction: column;
-      padding: 6.5% 8% 5% 11.5%;
+      padding: 6% 8% 5% 11.5%;
       color: var(--ink);
     }
     .scriptorium-book .face.back .pg {
-      padding: 6.5% 11.5% 5% 8%;
+      padding: 6% 11.5% 5% 8%;
     }
     .scriptorium-book .rh {
       flex: none;
       font-family: 'Inter', sans-serif;
       font-weight: 600;
-      font-size: .58em;
+      font-size: .56em;
       letter-spacing: .2em;
       text-transform: uppercase;
       color: var(--rubric);
       display: flex;
       justify-content: flex-end;
-      padding-bottom: .75em;
+      padding-bottom: .65em;
       border-bottom: 1px solid #DCD6CF;
-      margin-bottom: .95em;
+      margin-bottom: .8em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -657,8 +657,8 @@
       flex: 1 1 auto;
       min-height: 0;
       overflow: hidden;
-      font-size: .88em;
-      line-height: 1.5;
+      font-size: .85em;
+      line-height: 1.46;
       text-align: left;
       word-spacing: normal;
       letter-spacing: normal;
@@ -666,17 +666,17 @@
     .scriptorium-book .tx h5.dua-heading {
       font-family: 'Cinzel', Georgia, serif;
       font-weight: 600;
-      font-size: 1em;
-      line-height: 1.3;
+      font-size: .98em;
+      line-height: 1.28;
       letter-spacing: .04em;
       color: var(--rubric);
       text-align: left;
-      margin: 0 0 .7em;
-      padding-bottom: .4em;
+      margin: 0 0 .6em;
+      padding-bottom: .35em;
       border-bottom: 1px solid rgba(140, 88, 108, .22);
     }
     .scriptorium-book .tx p {
-      margin: 0 0 .7em;
+      margin: 0 0 .65em;
     }
     .scriptorium-book .ft {
       flex: none;
@@ -687,8 +687,8 @@
       font-size: .78em;
       font-style: italic;
       color: var(--ink-muted);
-      padding-top: .5em;
-      min-height: 1.7em;
+      padding-top: .45em;
+      min-height: 1.6em;
     }
 
     .scriptorium-book .center-pg {
@@ -824,7 +824,7 @@
     }
     .scriptorium-book.sg .pg {
       align-items: center;
-      padding: 24px max(5%, 16px) 38px;
+      padding: 22px max(5%, 16px) 34px;
     }
     .scriptorium-book.sg .pg > * {
       width: 100%;
@@ -1002,7 +1002,7 @@
       {
         title: '11. For the home I hope we will have together',
         running: 'Dua XI',
-        body: 'Ya Allah, if You bless us with marriage, please give us a beautiful home. Not necessarily a perfect life, but a home where we are both happy to return to at the end of the day. Let there be laughter, kindness, understanding and so much love between us. Let us never become careless with each other\'s feelings. Help us remain thoughtful even after many years together. Bless our finances, our health, our plans and everything we hope to accomplish. Protect our home from envy, unnecessary interference, resentment and anything that could destroy our happiness. If You bless us with children, make them righteous and make us good parents to them. Let us grow old together with so much gratitude for the life You allowed us to build. Ameen.'
+        body: 'Ya Allah, if You bless us with marriage, please give us a beautiful home. Not necessarily a perfect life, but a home where we are both happy to return to at the end of the day. Let there be laughter, kindness, understanding and so much love between us. Let us never become careless with each other\'s feelings. Help us remain thoughtful even after many years together. Bless our finances, our health, our plans and everything we hope to accomplish. Protect our home from envy, unnecessary interference, resentment and anything that could destroy our happiness. If You bless us with children, make them righteous and make us good parents to them. Let us grow old together with so much gratitude for the life You allowed to build. Ameen.'
       },
       {
         title: '12. For our families to eventually be happy about our marriage',
@@ -1270,7 +1270,7 @@
     }
 
     /* ========================================================
-       3D BOOK READER ENGINE & RELIABLE DUA PAGINATION
+       3D BOOK READER ENGINE & ACCURATE HEIGHT PAGINATION
        ======================================================== */
     var archiveReaderView = $('#archiveReaderView'), stage = $('#scriptoriumStage'), bookEl = $('#scriptoriumBook'), hintEl = $('#scriptoriumHint');
     var cur = null, sides = [], leaves = [], s = 0, layout = 'spread', pw = 300, lastBtn = null, hintTimer = null;
@@ -1302,7 +1302,7 @@
           pw: dims.W,
           bookW: dims.W,
           bookH: dims.H,
-          fontSize: Math.max(16, Math.min(19.5, dims.W * 0.044))
+          fontSize: Math.max(15.5, Math.min(19, dims.W * 0.043))
         };
       } else {
         var ratio = 7 / 5;
@@ -1316,13 +1316,61 @@
       }
     }
 
-    /* Deterministic sentence-aware pagination:
-       - Every new dua title ALWAYS starts on a fresh page.
-       - Full sentences fill the page comfortably; if a dua exceeds one page's
-         character capacity, it flows onto the next page cleanly. */
+    /* Measures exact rendered height of each sentence inside an identical page shell
+       with a generous bottom safety buffer so bottom lines never get clipped. */
     function paginateSections(sections, isSingle) {
-      var firstPageLimit = isSingle ? 720 : 860;
-      var nextPageLimit  = isSingle ? 840 : 980;
+      var m = getBookMetrics(isSingle);
+      var pageW = isSingle ? m.bookW : m.pw;
+      var pageH = m.bookH;
+
+      var probe = document.createElement('div');
+      probe.className = 'scriptorium-book' + (isSingle ? ' sg' : '');
+      probe.style.cssText =
+        'position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;' +
+        'width:' + m.bookW + 'px;height:' + pageH + 'px;font-size:' + m.fontSize.toFixed(2) + 'px;' +
+        'transform:none;transition:none;';
+
+      var pgEl = document.createElement('div');
+      pgEl.className = 'pg';
+      pgEl.style.cssText = 'position:absolute;left:0;top:0;width:' + pageW + 'px;height:' + pageH + 'px;';
+
+      var rhEl = document.createElement('div');
+      rhEl.className = 'rh';
+      rhEl.innerHTML = '<span>MEASURE</span>';
+
+      var tx = document.createElement('div');
+      tx.className = 'tx';
+      /* Height auto on inner probe lets us read exact natural content height */
+      tx.style.cssText = 'flex:none;height:auto;overflow:visible;';
+
+      var ftEl = document.createElement('div');
+      ftEl.className = 'ft';
+      ftEl.innerHTML = '<span>1</span>';
+
+      pgEl.appendChild(rhEl);
+      pgEl.appendChild(tx);
+      pgEl.appendChild(ftEl);
+      probe.appendChild(pgEl);
+      document.body.appendChild(probe);
+
+      var cs = getComputedStyle(pgEl);
+      var padTop = parseFloat(cs.paddingTop) || 0;
+      var padBot = parseFloat(cs.paddingBottom) || 0;
+      var rhH = rhEl.offsetHeight + (parseFloat(getComputedStyle(rhEl).marginBottom) || 0);
+      var ftH = ftEl.offsetHeight;
+
+      /* Keep a 34px bottom safety buffer so the last line never clips */
+      var usableH = pageH - padTop - padBot - rhH - ftH - 34;
+      var maxH = Math.max(160, usableH);
+
+      function fits(titleStr, bodyStr) {
+        var h = '';
+        if (titleStr) h += '<h5 class="dua-heading">' + esc(titleStr) + '</h5>';
+        if (bodyStr) h += '<p>' + esc(bodyStr.trim()) + '</p>';
+        tx.innerHTML = h;
+        return tx.offsetHeight <= maxH;
+      }
+
       var result = [];
 
       sections.forEach(function (sec) {
@@ -1333,14 +1381,30 @@
         for (var i = 0; i < sentences.length; i++) {
           var sent = sentences[i].trim();
           if (!sent) continue;
-          var limit = chunks.length === 0 ? firstPageLimit : nextPageLimit;
           var candidate = current ? (current + ' ' + sent) : sent;
+          var titleForPage = chunks.length === 0 ? sec.title : '';
 
-          if (candidate.length <= limit || !current) {
+          if (fits(titleForPage, candidate)) {
             current = candidate;
           } else {
-            chunks.push(current);
-            current = sent;
+            if (current) {
+              chunks.push(current);
+              current = sent;
+            } else {
+              /* Fallback if a single sentence is longer than a full page */
+              var words = sent.split(/\s+/);
+              var wBuf = '';
+              for (var w = 0; w < words.length; w++) {
+                var wCand = wBuf ? (wBuf + ' ' + words[w]) : words[w];
+                if (fits(chunks.length === 0 ? sec.title : '', wCand)) {
+                  wBuf = wCand;
+                } else {
+                  if (wBuf) chunks.push(wBuf);
+                  wBuf = words[w];
+                }
+              }
+              current = wBuf;
+            }
           }
         }
         if (current) chunks.push(current);
@@ -1355,6 +1419,7 @@
         });
       });
 
+      document.body.removeChild(probe);
       return result;
     }
 
@@ -1858,14 +1923,27 @@
       }
     });
 
+    /* Re-paginate once web fonts finish loading so font swaps never push lines off-page */
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        if (document.body.dataset.archiveMode === 'reader' && cur && Array.isArray(cur.sections) && cur.sections.length > 0) {
+          rebuildAtProgress();
+        }
+      });
+    }
+
     var rt = null;
     addEventListener('resize', function () {
       clearTimeout(rt);
       rt = setTimeout(function () {
         if (document.body.dataset.archiveMode === 'reader' && cur) {
-          var nextSingle = wantSingle();
-          if (single() !== nextSingle) rebuildAtProgress();
-          else { sizeBook(); applyState(); }
+          if (Array.isArray(cur.sections) && cur.sections.length > 0) {
+            rebuildAtProgress();
+          } else {
+            var nextSingle = wantSingle();
+            if (single() !== nextSingle) rebuildAtProgress();
+            else { sizeBook(); applyState(); }
+          }
         } else if (window.innerWidth !== lastW) {
           lastW = window.innerWidth;
           buildCase();
