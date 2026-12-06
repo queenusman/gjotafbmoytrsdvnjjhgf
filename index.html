@@ -287,7 +287,7 @@
     .scriptorium-stage {
       position: relative;
       width: 100%;
-      height: clamp(540px, 80vh, 820px);
+      height: clamp(560px, 80vh, 840px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -421,21 +421,36 @@
       transform-style: preserve-3d;
       transform: rotateY(0deg);
       transition: transform var(--fd, 0.85s) cubic-bezier(.22, .8, .28, 1);
-      will-change: transform;
     }
     .scriptorium-book .leaf.flipped {
       transform: rotateY(-180deg);
     }
+
+    /* Strict front/back isolation so back faces never mirror through */
     .scriptorium-book .face {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+    .scriptorium-book .face.front {
+      transform: rotateY(0deg);
     }
     .scriptorium-book .face.back {
       transform: rotateY(180deg);
     }
+    .scriptorium-book:not(.sg) .leaf.flipped:not(.turning) .face.front {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .scriptorium-book:not(.sg) .leaf:not(.flipped):not(.turning) .face.back {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
     .scriptorium-book .face::after {
       content: "";
       position: absolute;
@@ -619,6 +634,7 @@
       padding: 6.5% 11.5% 5% 8%;
     }
     .scriptorium-book .rh {
+      flex: none;
       font-family: 'Inter', sans-serif;
       font-weight: 600;
       font-size: .58em;
@@ -638,29 +654,32 @@
       justify-content: flex-start;
     }
     .scriptorium-book .tx {
-      flex: 1;
+      flex: 1 1 auto;
       min-height: 0;
       overflow: hidden;
-      font-size: .94em;
-      line-height: 1.56;
-      text-align: justify;
+      font-size: .88em;
+      line-height: 1.5;
+      text-align: left;
+      word-spacing: normal;
+      letter-spacing: normal;
     }
     .scriptorium-book .tx h5.dua-heading {
       font-family: 'Cinzel', Georgia, serif;
       font-weight: 600;
-      font-size: 1.04em;
-      line-height: 1.32;
+      font-size: 1em;
+      line-height: 1.3;
       letter-spacing: .04em;
       color: var(--rubric);
       text-align: left;
-      margin: 0 0 .8em;
-      padding-bottom: .45em;
+      margin: 0 0 .7em;
+      padding-bottom: .4em;
       border-bottom: 1px solid rgba(140, 88, 108, .22);
     }
     .scriptorium-book .tx p {
-      margin: 0 0 .75em;
+      margin: 0 0 .7em;
     }
     .scriptorium-book .ft {
+      flex: none;
       display: flex;
       justify-content: center;
       align-items: baseline;
@@ -668,8 +687,8 @@
       font-size: .78em;
       font-style: italic;
       color: var(--ink-muted);
-      padding-top: .6em;
-      min-height: 1.8em;
+      padding-top: .5em;
+      min-height: 1.7em;
     }
 
     .scriptorium-book .center-pg {
@@ -784,11 +803,9 @@
     .scriptorium-book.sg .leaf.flipped {
       transform: rotateY(-106deg);
     }
-    .scriptorium-book.sg .leaf.turning {
-      will-change: transform;
-    }
     .scriptorium-book.sg .face.front {
       inset: 0;
+      transform: none;
     }
     .scriptorium-book.sg .face.front::after {
       background: linear-gradient(to right, rgba(0, 0, 0, .42), rgba(0, 0, 0, 0) 85%);
@@ -843,7 +860,7 @@
       .scriptorium-btn { font-size: 10px; padding: 7px 10px; }
       .scriptorium-hint { font-size: 14px; bottom: 12px; }
       .scriptorium-fine { font-size: 14px; }
-      .scriptorium-stage { height: clamp(540px, 78dvh, 760px); }
+      .scriptorium-stage { height: clamp(560px, 78dvh, 780px); }
     }
     @media (pointer: coarse) {
       .scriptorium-btn { min-height: 40px; padding: 0 12px; }
@@ -910,19 +927,16 @@
     var EMB = {
       dua: function () {
         return svgWrap(
-          /* Left cupped palm raised in dua */
           '<path d="M47 78 C33 78 21 67 17 51 L13 33 C12.4 30.3 16.2 29.4 17 32 L21 47"/>' +
           '<path d="M21 47 L19 23 C18.8 20.3 22.8 20 23.2 22.8 L25.5 44"/>' +
           '<path d="M25.5 44 L25.5 19 C25.5 16.3 29.5 16.3 29.5 19 L30.5 43"/>' +
           '<path d="M30.5 43 L32.5 22 C32.8 19.3 36.8 19.8 36.5 22.5 L35.5 45"/>' +
           '<path d="M35.5 45 L41 34 C42.4 31.6 46 33.4 44.8 36 L41 48 C41 58 45 66 47 78"/>' +
-          /* Right cupped palm raised in dua close alongside left palm */
           '<path d="M53 78 C67 78 79 67 83 51 L87 33 C87.6 30.3 83.8 29.4 83 32 L79 47"/>' +
           '<path d="M79 47 L81 23 C81.2 20.3 77.2 20 76.8 22.8 L74.5 44"/>' +
           '<path d="M74.5 44 L74.5 19 C74.5 16.3 70.5 16.3 70.5 19 L69.5 43"/>' +
           '<path d="M69.5 43 L67.5 22 C67.2 19.3 63.2 19.8 63.5 22.5 L64.5 45"/>' +
           '<path d="M64.5 45 L59 34 C57.6 31.6 54 33.4 55.2 36 L59 48 C59 58 55 66 53 78"/>' +
-          /* Subtle wrist cuffs */
           '<path d="M34 84 H66" stroke-width="1.2"/>'
         );
       },
@@ -934,11 +948,6 @@
       }
     };
 
-    /* ========================================================
-       DUAS COLLECTION FOR VOLUME I
-       - Every new title begins on a brand-new page
-       - Longer blocks of text continue smoothly onto the next page
-       ======================================================== */
     var DUAS_FOR_US = [
       {
         title: '1. For Allah to make a way for us',
@@ -1017,9 +1026,6 @@
       }
     ];
 
-    /* ========================================================
-       QUEEN & KING LIBRARY VOLUMES
-       ======================================================== */
     var BOOKS = [
       {
         id: 'my-duas-for-us',
@@ -1264,7 +1270,7 @@
     }
 
     /* ========================================================
-       3D BOOK READER ENGINE & DYNAMIC DUA PAGINATION
+       3D BOOK READER ENGINE & RELIABLE DUA PAGINATION
        ======================================================== */
     var archiveReaderView = $('#archiveReaderView'), stage = $('#scriptoriumStage'), bookEl = $('#scriptoriumBook'), hintEl = $('#scriptoriumHint');
     var cur = null, sides = [], leaves = [], s = 0, layout = 'spread', pw = 300, lastBtn = null, hintTimer = null;
@@ -1285,8 +1291,8 @@
 
     function getStageDimensions() {
       var W = stage.clientWidth || (stage.parentElement ? stage.parentElement.clientWidth : Math.min(window.innerWidth - 16, 1100));
-      var H = stage.clientHeight || Math.max(540, Math.min(820, window.innerHeight * 0.78));
-      return { W: Math.max(280, W), H: Math.max(420, H) };
+      var H = stage.clientHeight || Math.max(560, Math.min(840, window.innerHeight * 0.78));
+      return { W: Math.max(280, W), H: Math.max(440, H) };
     }
 
     function getBookMetrics(isSingle) {
@@ -1300,7 +1306,7 @@
         };
       } else {
         var ratio = 7 / 5;
-        var p = Math.max(210, Math.floor(Math.min((dims.W - 44) / 2, (dims.H - 44) / ratio)));
+        var p = Math.max(220, Math.floor(Math.min((dims.W - 44) / 2, (dims.H - 44) / ratio)));
         return {
           pw: p,
           bookW: 2 * p,
@@ -1310,26 +1316,13 @@
       }
     }
 
-    /* Measures exact text-box height and starts every new Dua title on a fresh page,
-       continuing longer text blocks onto subsequent pages until finished. */
+    /* Deterministic sentence-aware pagination:
+       - Every new dua title ALWAYS starts on a fresh page.
+       - Full sentences fill the page comfortably; if a dua exceeds one page's
+         character capacity, it flows onto the next page cleanly. */
     function paginateSections(sections, isSingle) {
-      var m = getBookMetrics(isSingle);
-      var probe = document.createElement('div');
-      probe.className = 'scriptorium-book' + (isSingle ? ' sg' : '');
-      probe.style.cssText =
-        'position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;' +
-        'width:' + m.bookW + 'px;height:' + m.bookH + 'px;font-size:' + m.fontSize.toFixed(2) + 'px;';
-      probe.innerHTML =
-        '<div class="leaf" style="width:' + (isSingle ? '100%' : '50%') + ';height:100%">' +
-        '<div class="face paper front"><div class="pg">' +
-        '<div class="rh"><span>MEASURE</span></div>' +
-        '<div class="tx"></div>' +
-        '<div class="ft"><span>1</span></div>' +
-        '</div></div></div>';
-      document.body.appendChild(probe);
-
-      var tx = probe.querySelector('.tx');
-      var maxH = tx.clientHeight - 10;
+      var firstPageLimit = isSingle ? 720 : 860;
+      var nextPageLimit  = isSingle ? 840 : 980;
       var result = [];
 
       sections.forEach(function (sec) {
@@ -1337,41 +1330,17 @@
         var chunks = [];
         var current = '';
 
-        function renderTest(titleStr, bodyStr) {
-          var h = '';
-          if (titleStr) h += '<h5 class="dua-heading">' + esc(titleStr) + '</h5>';
-          if (bodyStr) h += '<p>' + esc(bodyStr.trim()) + '</p>';
-          tx.innerHTML = h;
-          return tx.scrollHeight <= maxH;
-        }
-
         for (var i = 0; i < sentences.length; i++) {
           var sent = sentences[i].trim();
           if (!sent) continue;
+          var limit = chunks.length === 0 ? firstPageLimit : nextPageLimit;
           var candidate = current ? (current + ' ' + sent) : sent;
-          var titleForPage = chunks.length === 0 ? sec.title : '';
 
-          if (renderTest(titleForPage, candidate)) {
+          if (candidate.length <= limit || !current) {
             current = candidate;
           } else {
-            if (current) {
-              chunks.push(current);
-              current = sent;
-            } else {
-              /* Word-level split if a single sentence exceeds remaining page height */
-              var words = sent.split(/\s+/);
-              var wBuf = '';
-              for (var w = 0; w < words.length; w++) {
-                var wCand = wBuf ? (wBuf + ' ' + words[w]) : words[w];
-                if (renderTest(chunks.length === 0 ? sec.title : '', wCand)) {
-                  wBuf = wCand;
-                } else {
-                  if (wBuf) chunks.push(wBuf);
-                  wBuf = words[w];
-                }
-              }
-              current = wBuf;
-            }
+            chunks.push(current);
+            current = sent;
           }
         }
         if (current) chunks.push(current);
@@ -1386,7 +1355,6 @@
         });
       });
 
-      document.body.removeChild(probe);
       return result;
     }
 
@@ -1895,13 +1863,9 @@
       clearTimeout(rt);
       rt = setTimeout(function () {
         if (document.body.dataset.archiveMode === 'reader' && cur) {
-          if (Array.isArray(cur.sections) && cur.sections.length > 0) {
-            rebuildAtProgress();
-          } else {
-            var nextSingle = wantSingle();
-            if (single() !== nextSingle) rebuildAtProgress();
-            else { sizeBook(); applyState(); }
-          }
+          var nextSingle = wantSingle();
+          if (single() !== nextSingle) rebuildAtProgress();
+          else { sizeBook(); applyState(); }
         } else if (window.innerWidth !== lastW) {
           lastW = window.innerWidth;
           buildCase();
